@@ -19,6 +19,7 @@ public sealed class ItTicklesMeMod : IMod
 
     public void Initialize(ModContext context)
     {
+        context.AddTranslations("MeitouRussian");
         if (RecordRatio(context.Data) is { } ratio)
         {
             Settings.Ratio = ratio;
@@ -29,7 +30,9 @@ public sealed class ItTicklesMeMod : IMod
 
         context.RegisterSnapshotExtra<StaggerRules>("rules-v1", new PortNetwork.ViewCodec<StaggerRules>());
         context.AddConsoleCommand("tickles-status", "tickles-status", "Show the server's stagger rules.", c =>
-            c.Snapshot.Extra<StaggerRules>() is { } r ? $"Server enabled={r.Enabled}, ratio={r.Ratio:0.00}, suppressed={r.Suppressed}" : "Waiting for server");
+            global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? (c.Snapshot.Extra<StaggerRules>() is { } rules
+                ? $"Фильтр на сервере: {(rules.Enabled ? "вкл." : "выкл.")} Порог: {rules.Ratio:0.00}. Предотвращено прерываний: {rules.Suppressed}."
+                : "Ожидание ответа сервера.") : c.Snapshot.Extra<StaggerRules>() is { } r ? $"Server enabled={r.Enabled}, ratio={r.Ratio:0.00}, suppressed={r.Suppressed}" : "Waiting for server");
         context.AddSystem("it-tickles-me", _ => new TicklesFilter(Settings), SystemAnchor.End);
         context.Log("It. Tickles. Me initialized");
     }

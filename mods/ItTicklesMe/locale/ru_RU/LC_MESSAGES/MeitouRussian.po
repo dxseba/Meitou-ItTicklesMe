@@ -1,0 +1,25 @@
+msgid ""
+msgstr ""
+"Language: ru_RU\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "It Tickles Me - Light Stagger Ratio"
+msgstr "Он щекочет меня - Light Stagger Ratio"
+
+msgid "Show the server's stagger rules."
+msgstr "Покажите основные правила сервера."
+
+msgid "Waiting for server"
+msgstr "В ожидании сервера"
+
+msgid "Filter weak staggers"
+msgstr "Игнорировать слабые прерывания"
+
+msgid "Weak melee hits no longer interrupt with a light stumble."
+msgstr "Слабые удары ближнего боя больше не прерываются легким спотыканием."
+
+msgid "Stagger threshold share"
+msgstr "Порог прерывания"
+
+msgid "A light stagger needs at least this share of the victim's stumble threshold."
+msgstr "Легкомыслящему человеку нужна, по крайней мере, эта доля порога спотыкания жертвы."
